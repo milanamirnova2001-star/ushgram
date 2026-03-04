@@ -1,0 +1,35 @@
+workflows:
+  ghostgram_ios:
+    name: Ghostgram iOS
+    environment:
+      vars:
+        CM_BUNDLE_ID: "org.example.Telegram"
+        CM_API_ID: ""
+        CM_API_HASH: ""
+        CM_TEAM_ID: ""
+    scripts:
+      - name: Create build configuration
+        script: |
+          cat > build-system/codemagic_configuration.json << EOF
+          {
+            "bundle_id": "${CM_BUNDLE_ID}",
+            "api_id": "${CM_API_ID}",
+            "api_hash": "${CM_API_HASH}",
+            "team_id": "${CM_TEAM_ID}",
+            "app_center_id": "0",
+            "is_internal_build": "true",
+            "is_appstore_build": "false",
+            "appstore_id": "0",
+            "app_specific_url_scheme": "tg",
+            "premium_iap_product_id": "",
+            "enable_siri": false,
+            "enable_icloud": false
+          }
+          EOF
+      - name: Generate Xcode project
+        script: |
+          python3 build-system/Make/Make.py \
+            --cacheDir="$HOME/telegram-bazel-cache" \
+            generateProject \
+            --configurationPath=build-system/codemagic_configuration.json \
+            --xcodeManagedCodesigning
