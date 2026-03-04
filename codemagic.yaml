@@ -4,9 +4,9 @@ workflows:
     environment:
       vars:
         CM_BUNDLE_ID: "org.example.Telegram"
-        CM_API_ID: ""
-        CM_API_HASH: ""
-        CM_TEAM_ID: ""
+        CM_API_ID: 12345
+        CM_API_HASH: "SET_API_HASH"
+        CM_TEAM_ID: "SET_TEAM_ID"
     scripts:
       - name: Create build configuration
         script: |
